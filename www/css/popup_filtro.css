@@ -1,0 +1,140 @@
+/* Substitua todo o CSS anterior por este */
+/* Página de Resultados - resultadosFiltro */
+#resultadosFiltro .ui-content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 110px); /* Ajuste para altura da página */
+}
+
+/* Grid de resultados */
+.filter-results-grid {
+  display: grid;
+  /* Força sempre duas colunas. Para telas muito pequenas, os itens podem encolher */
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.filter-result-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.filter-result-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.filter-result-item:hover {
+  transform: translateY(-3px);
+}
+
+.filter-result-poster {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: #f0f0f0;
+  position: relative;
+}
+
+.movie-rating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.filter-result-title {
+  padding: 10px;
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Paginação fixa no footer */
+#resultadosFiltro .ui-footer {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid #ddd;
+  z-index: 1000;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+}
+
+.pagination-controls button {
+  min-width: 100px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+}
+
+.page-info {
+  font-size: 14px;
+  color: #666;
+}
+h2 {
+  text-align: center;
+}
+/* Exemplo de estilo para o pop-up */
+#movieDetailsPopup .popup-details {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#movieDetailsPopup .poster-container {
+  max-width: 150px;
+  margin-bottom: 15px;
+}
+
+#movieDetailsPopup .popup-poster {
+  width: 80%;
+  height: auto;
+}
+
+/* Responsividade */
+@media (min-width: 480px) {
+  .filter-results-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .filter-results-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pagination-controls button {
+    min-width: 120px;
+    padding: 10px 20px;
+  }
+}
+
+@media (min-width: 992px) {
+  .filter-results-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

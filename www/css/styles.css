@@ -1,0 +1,389 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+} /* Cor de fundo da página */
+body {
+  background-color: #f4f4f4;
+}
+
+/* Centralizar imagem */
+img {
+  display: block;
+  margin: 0 auto;
+  width: 60%; /* 65% da largura do container */
+  aspect-ratio: 2 / 3; /* Mantém a proporção 2:3 (largura : altura) */
+  object-fit: cover; /* A imagem preenche a área sem distorcer */
+}
+
+/* Estilos do título */
+#movie_title {
+  text-align: center;
+  color: #ff6600;
+}
+
+#movie_genre {
+  text-align: center;
+}
+#movie_year {
+  text-align: center;
+}
+#series_title {
+  text-align: center;
+  color: #ff6600;
+}
+
+#series_genre {
+  text-align: center;
+}
+#series_year {
+  text-align: center;
+}
+
+/* Botões principais */
+.ui-button {
+  background-color: #ff6600;
+  color: white;
+  border-radius: 10px;
+  font-size: 18px;
+  padding: 10px 20px;
+  display: block;
+  margin: 10px auto;
+  text-align: center;
+}
+/* Container relativo para posicionamento absoluto do rating */
+/* Container do poster com posição relativa */
+.poster-buttons-container {
+  display: flex;
+  align-items: flex-start; /* Alinha os itens no topo */
+}
+
+[data-role="buttons-container"] {
+  display: flex;
+  flex-direction: column; /* Botões um abaixo do outro */
+  margin-right: auto; /* Espaço entre o pôster e os botões */
+}
+
+[data-role="buttons-container"] button {
+  margin-bottom: 5px; /* Espaçamento entre os botões */
+}
+
+.poster-container {
+  position: relative;
+  left: 35px;
+  width: 100%;
+  max-width: 300px; /* Ajuste conforme necessário */
+  margin: 0 auto;
+}
+
+.poster-container img,
+#poster,
+#series_poster {
+  cursor: pointer;
+  user-select: none;
+}
+.popup_movie_title_text {
+  background-color: #e9e9e9;
+  border-color: #dddddd;
+  color: #333333;
+  text-shadow: 0 1px 0 #eeeeee;
+  font-weight: bold;
+}
+
+/* Estilo do quadrado de avaliação */
+.rating-badge {
+  position: absolute;
+  top: 5px;
+  right: 65px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+
+.rating-badge::before {
+  content: "★";
+  color: #ffd700;
+  font-size: 16px;
+}
+
+/* Ajuste da imagem para cobrir o container */
+.poster-container img {
+  width: 60%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.rating-badge::before {
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+/* Ajuste dos botões do cabeçalho */
+[data-role="header"] div {
+  display: flex;
+  justify-content: space-between;
+}
+
+[data-role="header"] a {
+  flex: 1;
+  text-align: center;
+  margin: 5px;
+}
+
+/* Evita que o conteúdo seja coberto pelo footer */
+[data-role="main"] {
+  padding-bottom: 70px;
+}
+
+/* Footer sempre fixo na parte inferior */
+[data-role="footer"] {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  z-index: 1000;
+  display: flex;
+}
+
+/* Ajuste dos botões do footer */
+[data-role="footer"] a {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  font-size: 16px;
+}
+/* Ajustes para os pop-ups */
+[data-role="popup"] .poster-container {
+  max-width: 200px; /* Reduzindo o container */
+  margin: 0 auto 10px;
+}
+
+[data-role="popup"] .popup-poster {
+  max-width: 100%; /* Usará 100% do container de 200px */
+  height: auto;
+  aspect-ratio: 2/3; /* Mantém a proporção original */
+}
+
+/* Ajuste posição do badge para o novo tamanho */
+[data-role="popup"] .rating-badge {
+  top: 6px;
+  right: 40px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+/* Esconder botão de fechar dos pop-ups por padrão (aparece sobreposto na Home)
+   Mostrar apenas quando o pop-up estiver realmente aberto */
+[data-role="popup"] .ui-btn-right {
+  display: none !important;
+}
+[data-role="popup"][aria-hidden="false"] .ui-btn-right,
+[data-role="popup"].ui-popup-active .ui-btn-right {
+  display: block !important;
+}
+
+/* Ajuste específico para pop-ups de séries */
+#seriesDetailsPopup .poster-container {
+  max-width: 180px; /* Tamanho ligeiramente diferente se necessário */
+}
+/* Adicione ao styles.css */
+.media-item {
+  position: relative;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.3s;
+}
+
+.media-item:hover {
+  transform: scale(1.05);
+}
+
+.popup-poster {
+  max-width: 200px;
+  margin: 0 auto;
+  display: block;
+}
+
+.popup-info {
+  margin-top: 20px;
+}
+/* Melhorar espaçamento nos pop-ups */
+.popup-details {
+  margin-bottom: 20px;
+}
+
+.popup-info {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.popup-info h4 {
+  margin-bottom: 10px;
+}
+
+.popup-synopsis {
+  background: #f8f8f8;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  max-height: 150px; /* Altura máxima antes do scroll */
+  overflow-y: auto; /* Adiciona scroll vertical quando necessário */
+  line-height: 1.4;
+}
+
+/* Personalizar a scrollbar (opcional) */
+.popup-synopsis::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup-synopsis::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.popup-synopsis::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.popup-synopsis::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+.streaming-platforms {
+  margin: 15px 0;
+}
+
+.platforms-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.platform-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #fff;
+  padding: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para os links de streaming */
+.platform-link {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  margin: 8px;
+}
+
+.platform-link:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.platform-link::after {
+  content: attr(data-provider);
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.platform-link:hover::after {
+  opacity: 1;
+}
+
+.platform-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #f8f8f8;
+  padding: 4px;
+}
+
+.no-streaming {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  margin: 15px 0;
+}
+.profile-picture img {
+  width: 70px; /* Define o tamanho desejado */
+  height: 70px; /* Mantém a proporção da imagem */
+  border-radius: 100%; /* Torna a imagem circular. Se preferir apenas cantos arredondados, use um valor menor, como 10px */
+}
+.profile-list-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.list-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.list-item img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.remove-btn {
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 600px) {
+  [data-role="footer"] {
+    font-size: 14px;
+    padding: 5px 0;
+  }
+}
+
+/* Ocultar popup de série quando não estiver ativo (impede sobreposição na Home) */
+#seriesDetailsPopup .poster-container,
+#seriesDetailsPopup .rating-badge {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Mostrar quando o popup de série estiver aberto (container wrapper tem a classe active) */
+#seriesDetailsPopup-popup.ui-popup-active #seriesDetailsPopup .poster-container,
+#seriesDetailsPopup-popup.ui-popup-active #seriesDetailsPopup .rating-badge,
+#seriesDetailsPopup[aria-hidden="false"] .poster-container,
+#seriesDetailsPopup[aria-hidden="false"] .rating-badge {
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Garantir que popup ativo fique acima de outros elementos */
+#seriesDetailsPopup-popup.ui-popup-active {
+  z-index: 2000 !important;
+}

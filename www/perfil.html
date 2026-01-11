@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perfil - MovieRandom</title>
+    <link
+      rel="stylesheet"
+      href="assets/jquery.mobile.structure-1.4.5.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/profile-styles.css" />
+  </head>
+  <body>
+    <div data-role="page" id="perfil">
+      <!-- Header -->
+      <div data-role="header" data-position="fixed">
+        <h1>Meu Perfil</h1>
+        <a
+          href="#home"
+          class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-home ui-btn-icon-left"
+          >Home</a
+        >
+      </div>
+
+      <!-- Conteúdo Principal -->
+      <div role="main" class="ui-content">
+        <!-- Foto e Informações do Usuário -->
+        <div class="profile-header-section">
+          <div class="profile-picture-container">
+            <img
+              id="userProfilePicture"
+              src="img/default-user.png"
+              alt="Foto do Perfil"
+            />
+            <button class="upload-btn" id="uploadPhotoBtn">📷</button>
+            <input type="file" id="photoInput" accept="image/*" />
+          </div>
+          <h2 id="userName">Carregando...</h2>
+          <p id="userEmail" style="font-size: 14px; opacity: 0.9"></p>
+        </div>
+
+        <!-- Seção de Edição de Perfil -->
+        <div class="profile-info-section">
+          <h3>Informações Pessoais</h3>
+
+          <div class="profile-field">
+            <label for="nameInput">Nome Completo</label>
+            <input type="text" id="nameInput" disabled />
+          </div>
+
+          <div class="profile-field">
+            <label for="ageInput">Idade</label>
+            <input type="number" id="ageInput" min="13" max="120" disabled />
+          </div>
+
+          <div class="profile-field">
+            <label for="emailInput">Email</label>
+            <input type="email" id="emailInput" disabled />
+          </div>
+
+          <div class="profile-field">
+            <label>Conta criada em:</label>
+            <div
+              style="
+                padding: 10px;
+                background: #f5f5f5;
+                border-radius: 6px;
+                color: #666;
+              "
+            >
+              <span id="createdDate">-</span>
+            </div>
+          </div>
+
+          <div class="profile-buttons">
+            <button class="edit-btn" id="editProfileBtn">✏️ Editar</button>
+            <button class="save-btn" id="saveProfileBtn" style="display: none">
+              💾 Salvar
+            </button>
+            <button class="cancel-btn" id="cancelEditBtn" style="display: none">
+              ✕ Cancelar
+            </button>
+          </div>
+
+          <button class="logout-btn" id="logoutBtn">🚪 Sair</button>
+        </div>
+
+        <!-- Seção de Listas do Usuário -->
+        <div class="profile-lists-section">
+          <h3>Minha Biblioteca</h3>
+
+          <!-- Abas de Listas -->
+          <div class="lists-tabs">
+            <button class="list-tab-btn active" data-list="liked">
+              ❤️ Gostei
+            </button>
+            <button class="list-tab-btn" data-list="disliked">
+              👎 Não Gostei
+            </button>
+            <button class="list-tab-btn" data-list="watched">
+              ✓ Assistido
+            </button>
+            <button class="list-tab-btn" data-list="watchLater">
+              ⏱️ Ver Depois
+            </button>
+          </div>
+
+          <!-- Conteúdo das Listas -->
+          <div id="likedList" class="list-content">
+            <div class="empty-message">Carregando...</div>
+          </div>
+          <div id="dislikedList" class="list-content" style="display: none">
+            <div class="empty-message">Carregando...</div>
+          </div>
+          <div id="watchedList" class="list-content" style="display: none">
+            <div class="empty-message">Carregando...</div>
+          </div>
+          <div id="watchLaterList" class="list-content" style="display: none">
+            <div class="empty-message">Carregando...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div data-role="footer" data-position="fixed">
+        <h4>MovieRandom © 2024</h4>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-auth.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

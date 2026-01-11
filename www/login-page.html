@@ -1,0 +1,170 @@
+<!-- Página de Login/Cadastro -->
+<div data-role="page" id="loginPage" class="login-page">
+  <div data-role="header">
+    <h1>MovieRandom</h1>
+  </div>
+
+  <div data-role="main" class="ui-content login-content">
+    <div class="login-container">
+      <h2>Bem-vindo ao MovieRandom</h2>
+      <p>Faça login ou crie uma conta para começar</p>
+
+      <!-- Abas de Login/Cadastro -->
+      <div class="login-tabs">
+        <button class="tab-btn active" onclick="switchLoginTab('login')">
+          Login
+        </button>
+        <button class="tab-btn" onclick="switchLoginTab('signup')">
+          Cadastro
+        </button>
+      </div>
+
+      <!-- TAB: LOGIN -->
+      <div id="login-tab" class="login-tab active">
+        <h3>Entrar</h3>
+
+        <!-- Login com Email -->
+        <form id="loginForm" onsubmit="handleEmailLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="seu@email.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Senha</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Sua senha"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">
+            Entrar com Email
+          </button>
+        </form>
+
+        <div class="divider">OU</div>
+
+        <!-- Login com Google -->
+        <button onclick="firebaseAuth.loginWithGoogle()" class="btn btn-google">
+          🔵 Entrar com Google
+        </button>
+
+        <!-- Login com Telefone -->
+        <button onclick="showPhoneLoginForm()" class="btn btn-phone">
+          📱 Entrar com Telefone
+        </button>
+
+        <!-- Formulário de Telefone (hidden) -->
+        <div id="phoneLoginForm" style="display: none; margin-top: 20px">
+          <div class="form-group">
+            <label for="phoneNumber">Número de Telefone</label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              placeholder="+55 11 99999-9999"
+              required
+            />
+          </div>
+          <button
+            type="button"
+            onclick="sendPhoneSMS()"
+            class="btn btn-primary"
+          >
+            Enviar SMS
+          </button>
+          <button
+            type="button"
+            onclick="hidePhoneLoginForm()"
+            class="btn btn-secondary"
+          >
+            Cancelar
+          </button>
+
+          <!-- Código SMS (hidden) -->
+          <div id="phoneCodeContainer" style="display: none; margin-top: 15px">
+            <div class="form-group">
+              <label for="phoneCode">Código de Verificação</label>
+              <input type="text" id="phoneCode" placeholder="123456" required />
+            </div>
+            <button
+              type="button"
+              onclick="verifyPhoneCode()"
+              class="btn btn-primary"
+            >
+              Verificar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: CADASTRO -->
+      <div id="signup-tab" class="login-tab">
+        <h3>Criar Conta</h3>
+
+        <form id="signupForm" onsubmit="handleEmailSignup(event)">
+          <div class="form-group">
+            <label for="signupName">Nome</label>
+            <input
+              type="text"
+              id="signupName"
+              placeholder="Seu nome"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="seu@email.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Senha</label>
+            <input
+              type="password"
+              id="signupPassword"
+              placeholder="Crie uma senha (min. 6 caracteres)"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signupPasswordConfirm">Confirmar Senha</label>
+            <input
+              type="password"
+              id="signupPasswordConfirm"
+              placeholder="Confirme a senha"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Criar Conta</button>
+        </form>
+
+        <div class="divider">OU</div>
+
+        <!-- Cadastro com Google -->
+        <button
+          type="button"
+          onclick="firebaseAuth.loginWithGoogle()"
+          class="btn btn-google"
+        >
+          🔵 Cadastrar com Google
+        </button>
+      </div>
+    </div>
+
+    <!-- Container do reCAPTCHA (necessário para Phone Auth) -->
+    <div id="recaptcha-container" style="display: none"></div>
+  </div>
+
+  <div data-role="footer">
+    <p>&copy; 2026 MovieRandom - Todos os direitos reservados</p>
+  </div>
+</div>
